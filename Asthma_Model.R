@@ -3,7 +3,7 @@ p_load("dampack", "metafor", "dplyr", "readxl")
 p_load_gh("DARTH-git/darthtools")
 
 #Run the Function
-load_data <- function(dir = "/Users/serge/Desktop/ICS-LABA/Code/Asthma CUA/Data") {
+load_data <- function(dir = "") {
   list(
     df_p_death_annual   = read.csv(file.path(dir, "p_death_annual_24.csv")),
     df_r_death_asthma   = read.csv(file.path(dir, "asthma_mortality_rate.csv")),
@@ -56,7 +56,7 @@ l_base_params <- list(
   n_age_max      = 82,         # life expectancy for a 12 year old is 70.63 years, running for 70 years
   d_r            = 0.015,
   v_names_str     = c("SOC", "MART"),
-  wtp            = 100000,
+  wtp            = 50000,
   
   n_tunnel_size_W4       = 11, #assume a step down can happen after 11 weeks - 12 doesn't work for MART arm
   n_tunnel_size_S        = 2,  #2 week tunnel after an exacerbation
@@ -74,12 +74,12 @@ l_base_params <- list(
   p_PS_SOC_3  = 0.01077362, #weekly probability of moving from Poor to Severe Exacerbation
   
   #from severe
-  p_SP4_SOC_3   = 0, #0.265,  #estimated
+  p_SP4_SOC_3   = 0.265,  #estimated
   
   #from well 4
   p_W4W4_SOC_4  = 0.7412,  #weekly probability of remaining in Well State
   p_W4S4_SOC_4  = 0.0018, #weekly probability of moving from Well to Severe Exacerbation
-  p_W4W_SOC_4   = 0, #0.58, #estimated
+  p_W4W_SOC_4   = 0.58, #estimated
   
   #from poor 4
   p_P4P4_SOC_4  = 0.77812242, #weekly probability of remaining in Poor State
@@ -96,12 +96,12 @@ l_base_params <- list(
   p_PS_MART_3  = 0.005340446, #weekly probability of moving from Poor to Severe Exacerbation 
   
   #from severe
-  p_SP4_MART_3 = 0, #0.265, #estimated
+  p_SP4_MART_3 = 0.265, #estimated
   
   #from well
   p_W4W4_MART_4  = 0.7322,   #weekly probability of remaining in Well State
   p_W4S4_MART_4  = 0.0008, #weekly probability of moving from Well to Severe Exacerbation
-  p_W4W_MART_4   = 0, #0.58,    #estimated
+  p_W4W_MART_4   = 0.58,    #estimated
   
   #from poor 4
   p_P4P4_MART_4  = 0.78336897, #weekly probability of remaining in Poor State
